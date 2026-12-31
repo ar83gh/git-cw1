@@ -29,3 +29,21 @@ Przewidywanie rezultatu po zmianie jedocześnie pricing.json oraz README.md - dw
 - Po "git commit -m \"...\"":
   * HEAD: przesuwa się na nowy commit (potomek d2d0bfd), a wskaźnik gałęzi main idzie razem z nim.
   * Indeks i drzewo robocze: zrównują się z nowym HEAD (czyste drzewo robocze).
+
+==================================================================================
+Przewidywany rezultat po proof-part-price, proof-part-docs
+
+Po zmianie pliku HEAD będzie wskazywać na gałąź main (a main nadal stoi na d2d0bfd).
+Index będzie bez zmian.
+Plik będzie miał zmienioną zawartość.
+
+Po git add
+HEAD nadal będzie wskazywać na gałąź main.
+Index zaktualizuje się i będzie zawierał dane oczekujące commit.
+Pliki będą zmienione.
+
+Po git commit 
+HEAD przesunie się na najnowszy commit poprzez main.
+Index zgodzi się z nowym HEAD.
+Pliki pozostaną nowej wersji, ale przestaną być zmodyfikowane względem HEAD — stan 
+jest teraz czysty (z perspektywy git status, nie będzie już oczekujących zmian).
