@@ -1,1 +1,6 @@
-{"price_grosze":3500, "currency":"PLN"}
+{
+"price_grosze":3500, 
+"currency":"PLN",
+"country_of_origin":"Brasil",
+"production_year":"2025"
+}
