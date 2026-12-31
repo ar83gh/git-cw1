@@ -68,3 +68,33 @@ HEAD przesunie się na najnowszy commit poprzez main.
 Index zgodzi się z nowym HEAD.
 Plik pozostanie w nowej wersji będąc już zmodyfikowanym względem HEAD (czysty stan bez oczekiwania 
 na zmiany).
+
+
+=================================================================================
+Przewidywany rezultat przy konflikcie (dwie osoby zmieniły ten sam fragment pliku)
+
+(Startujemy w main; na tym etapie druga osoba ma już przeprowadzony commit.)
+1
+Po zmianie pliku (lokalnie, u nas):
+HEAD wskazuje na gałąź main.
+Index jest bez zmian.
+Plik ma zmienioną zawartość.
+2
+Po git add i git commit (u nas, a w tym czasie druga osoba ma swój commit na innej gałęzi lub zdalnym main):
+HEAD przesuwa się przez main na nowy commit.
+Index i plik są zgodne z nowym HEAD (czysty stan).
+3
+W momencie konfliktu - git merge:
+HEAD nadal wskazuje na main.
+Index ma wpisy konfliktowe i blokuje zwykły git commit.
+Plik zawiera markery konfliktu (<<<<<<<, =======, >>>>>>>).
+4
+Po naprawieniu pliku i git add:
+HEAD nadal wskazuje na main.
+Index kończy stan konfliktu — zastępuje wpisy etapowe jedną, gotową wersją oczekującą na commit.
+Plik jest już poprawiony (bez markerów) i zgodny z indeksem.
+5
+Po git commit i git marge (ponowna próba scalenia):
+HEAD przesuwa się przez main na nowy commit scalający.
+Index zgadza się z nowym HEAD.
+Plik jest zgodny z nowym HEAD (czysty stan, brak oczekujących zmian).
