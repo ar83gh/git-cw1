@@ -47,3 +47,24 @@ HEAD przesunie się na najnowszy commit poprzez main.
 Index zgodzi się z nowym HEAD.
 Pliki pozostaną nowej wersji, ale przestaną być zmodyfikowane względem HEAD — stan 
 jest teraz czysty (z perspektywy git status, nie będzie już oczekujących zmian).
+
+
+==================================================================================
+Przewidywany rezultat przy konflikcie (dwie osoby zmieniły ten sam fragment pliku)
+
+(Start w main)
+
+Po zmianie w pliku HEAD będzie wskazywać na gałąź main.
+Index będzie bez zmian.
+Plik będzie miał zmienioną zawartość.
+
+Po git add
+HEAD nadal będzie wskazywać na gałąź main.
+Index zaktualizuje się i będzie zawierał dane konfliktowe (!) oczekujące na poprawienie.
+Plik nadal będzie zmieniony albo poprawiony (wykasowane będą znaczniki <, =, >)
+
+Po git commit
+HEAD przesunie się na najnowszy commit poprzez main.
+Index zgodzi się z nowym HEAD.
+Plik pozostanie w nowej wersji będąc już zmodyfikowanym względem HEAD (czysty stan bez oczekiwania 
+na zmiany).
